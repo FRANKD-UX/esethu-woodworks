@@ -128,18 +128,73 @@ export function Studio() {
 
 export function About() {
   return <>
-    <PageIntro number="04 / About" icon="set-square" title={<>The maker<br />behind the builds.</>}>Esethu Mashobane is a carpenter, entrepreneur and facilitator with a passion for skills development and practical craftsmanship.</PageIntro>
-    <section className="paper training-preview">
+    <PageIntro number="04 / About" icon="set-square" title={<>The maker<br />behind the builds.</>}>Esethu Mashobane took her first carpentry course while she was at university. Within a year, she was teaching the trade in her own workshop in Nelspruit.</PageIntro>
+    <section className="paper training-preview ew-beginning">
       <div className="blue founder-photo-panel"><FounderPortrait eager /></div>
-      <div className="draft-frame training-facts"><p className="eyebrow">Meet Esethu Mashobane</p><ul className="maker-list">
-        <li>Carpentry and furniture making</li><li>Training and facilitation</li><li>Women in woodwork</li><li>Based in {locationName}</li>
-      </ul></div>
+      <div className="draft-frame training-facts ew-origin">
+        <SectionLabel>04.01 / The beginning</SectionLabel>
+        <h2>From Umlazi to the workshop.</h2>
+        <p>Esethu is from Umlazi, Durban. She was in her final year of Development Studies at the University of Mpumalanga when she decided to try carpentry.</p>
+        <ol className="ew-dates">
+          <li><time dateTime="2026-01">January 2026</time>She enrolled in a short course at Umalume Wamakhabethe Training Academy. Her facilitator inspired her to take the trade further.</li>
+          <li><time dateTime="2026-02">February 2026</time>Just a month later, she opened Esethu Woodworks in Mbombela, Mpumalanga.</li>
+        </ol>
+      </div>
     </section>
-    <section className="paper content-pad section-pad detail-split">
-      <div><SectionLabel>04.01 / The workshop</SectionLabel><h2>Skills you can build on.</h2></div>
-      <div><p>Esethu Woodworks is a training-first woodworking business. The focus is on making carpentry practical and giving people the chance to learn by doing.</p><p>The workshop also takes enquiries for custom furniture. The Design Studio lets you explore a concept and share the preferences that matter for your space.</p><TextLink to="/training">Explore training</TextLink></div>
+    <section className="paper content-pad section-pad detail-split ew-story ew-start">
+      <div>
+        <SectionLabel>04.02 / The first orders</SectionLabel>
+        <h2><span>R4,000</span> and a vision.</h2>
+        <div className="ew-tools" aria-hidden="true">
+          <TechnicalIcon name="tape-measure" /><TechnicalIcon name="practice-drill" /><TechnicalIcon name="build-panels" />
+        </div>
+      </div>
+      <div className="ew-prose">
+        <p>Esethu started with about R4,000. Her first orders were for small, freestanding pieces of furniture. She put her earnings towards new tools, including a drill and a compressor.</p>
+        <p>Then came her first large TV stand. She’d grown comfortable making smaller pieces. Finishing that stand gave her the confidence to take on bigger commissions.</p>
+        <p>Between lectures, assignments and customer orders, she shared her work on TikTok, Facebook and Instagram. Those posts helped her reach new customers.</p>
+      </div>
     </section>
-    <EnquiryBand />
+    <section className="blue content-pad section-pad detail-split ew-story ew-voice">
+      <div>
+        <SectionLabel>04.03 / Women in woodwork</SectionLabel>
+        <h2>Challenging expectations.</h2>
+        <p>Some people doubted Esethu’s ability because she was a young woman. She wanted other women to see that there was a place for them in the workshop, too.</p>
+      </div>
+      <figure>
+        <blockquote cite="https://scrolla.africa/student-breaks-barriers-in-male-dominated-carpentry-industry/">“I use that as motivation to prove that I’m capable through the quality of my work.”</blockquote>
+        <figcaption>Esethu, speaking to <a href="https://scrolla.africa/student-breaks-barriers-in-male-dominated-carpentry-industry/">Scrolla Africa</a></figcaption>
+      </figure>
+    </section>
+    <section className="paper content-pad section-pad detail-split ew-story">
+      <div><SectionLabel>04.04 / From student to facilitator</SectionLabel><h2>Passing the skill forward.</h2></div>
+      <div className="ew-prose">
+        <p>In January 2026, Esethu stood at the workbench as a student. By September, she was running five-day carpentry courses of her own.</p>
+        <p>Esethu has employed young women in her business. She describes teaching as one of the most rewarding parts of her work because a skill learned in the workshop can give someone a way to earn a living.</p>
+        <p>Her next goal is a bigger workshop, with room for more equipment and more women to learn and work alongside her.</p>
+        <TextLink to="/training">Explore training</TextLink>
+      </div>
+    </section>
+    <section className="paper content-pad section-pad detail-split ew-story">
+      <div><SectionLabel>04.05 / In the media</SectionLabel><h2>Her story in the press.</h2></div>
+      <ul className="ew-press">
+        <li><a href="https://vutivibusiness.co.za/business/woman-carpenter-breaks-barriers-in-male-dominated-industry/"><span className="eyebrow">Vutivi Business · Sep 2026</span><span>How Esethu became a carpentry facilitator</span><Arrow /></a></li>
+        <li><a href="https://scrolla.africa/student-breaks-barriers-in-male-dominated-carpentry-industry/"><span className="eyebrow">Scrolla Africa · Aug 2026</span><span>Starting a workshop while studying</span><Arrow /></a></li>
+        <li><a href="https://mdntvlive.com/22-year-old-student-builds-carpentry-business-to-empower-young-women/"><span className="eyebrow">MDNtv · Aug 2026</span><span>Opening the workshop to young women</span><Arrow /></a></li>
+      </ul>
+    </section>
+    <section className="blue content-pad section-pad ew-story ew-close">
+      <SectionLabel>04.06 / The next generation</SectionLabel>
+      <h2>The future is yours to build.</h2>
+      <figure>
+        <blockquote cite="https://mdntvlive.com/22-year-old-student-builds-carpentry-business-to-empower-young-women/">“Start where you are, learn, make mistakes, and keep improving.”</blockquote>
+        <figcaption>Esethu’s advice to women entering the trade, <a href="https://mdntvlive.com/22-year-old-student-builds-carpentry-business-to-empower-young-women/">MDNtv</a></figcaption>
+      </figure>
+      <div className="button-row">
+        <WhatsAppButton className="button-paper" message="Hi Esethu, I’m interested in carpentry training. Could you share the next available dates, fees and what’s included?">Enquire about training</WhatsAppButton>
+        <Link className="button" to="/design-studio">Explore the Design Studio <Cube /></Link>
+      </div>
+    </section>
   </>
 }
 
