@@ -1,32 +1,8 @@
-import { useId, useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useId } from 'react'
 
 export function CabinetDrawing() {
-  const figure = useRef<HTMLElement>(null)
   const hatch = useId()
-
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const svg = figure.current!
-      const paths = Array.from(svg.querySelectorAll<SVGGeometryElement>('[data-ink]'))
-      const lengths = paths.map(path => path.getTotalLength())
-      gsap.fromTo(paths, {
-        strokeDasharray: index => lengths[index], strokeDashoffset: index => lengths[index],
-      }, {
-        strokeDashoffset: 0, duration: 0.9, stagger: 0.026, ease: 'power1.inOut', clearProps: 'strokeDasharray,strokeDashoffset',
-        scrollTrigger: { trigger: svg, start: 'top 92%', once: true },
-      })
-      gsap.from(svg.querySelectorAll('[data-annotation]'), { opacity: 0, duration: 0.65, delay: 0.35 })
-    }, figure)
-    return () => media.revert()
-  }, [])
-
-  return <figure className="cabinet-figure" ref={figure}>
-    <svg viewBox="0 0 640 520" role="img" aria-label="Exploded cabinet blueprint showing the top, side panel and two drawers">
+  return <svg viewBox="0 0 640 520" role="img" aria-label="Exploded cabinet blueprint showing the top, side panel and two drawers">
       <defs><pattern id={hatch} patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(42)">
         <path d="M0 0V5" stroke="currentColor" strokeWidth=".7" opacity=".55" />
       </pattern></defs>
@@ -54,8 +30,6 @@ export function CabinetDrawing() {
         <text x="551" y="199">Side panel</text><text x="547" y="421">Drawer (×2)</text>
       </g>
     </svg>
-    <figcaption>FIG. 01 — CABINET ASSEMBLY</figcaption>
-  </figure>
 }
 
 export function WorkshopDrawing() {

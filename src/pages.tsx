@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { CabinetDrawing, WorkshopDrawing } from './Blueprint'
+import { WorkshopDrawing } from './Blueprint'
 import { Arrow, Cube, EnquiryBand, PageIntro, Process, SectionLabel, TechnicalIcon, TextLink, WhatsAppButton, WhatsAppIcon } from './components'
 import { asset, locationName, phone, trainingSessions, whatsapp } from './content'
+import { HeroWardrobe } from './studio/HeroWardrobe'
 import { StudioConfigurator } from './studio/StudioConfigurator'
 
 export function Home() {
@@ -18,7 +19,7 @@ export function Home() {
           <Link className="button" to="/design-studio">Design Studio <Cube /></Link>
         </div>
       </div>
-      <CabinetDrawing />
+      <HeroWardrobe />
     </section>
     <Process />
     <section className="blue founder-split">

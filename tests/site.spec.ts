@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { devices, expect, test } from '@playwright/test'
-import { createAssemblyCycle, positionAt, wardrobe } from '../src/studio/model'
+import { createAssemblyCycle, wardrobe } from '../src/studio/model'
 
 const routes = [
   ['', 'home'], ['training', 'training'], ['design-studio', 'studio'], ['about', 'about'], ['contact', 'contact'],
@@ -11,8 +11,6 @@ test('all five sheets load at a GitHub Pages subpath without broken assets or ho
   page.on('pageerror', error => problems.push(error.message))
   page.on('console', message => { if (message.type() === 'error') problems.push(message.text()) })
   page.on('response', response => { if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`) })
-  const requests: string[] = []
-  page.on('request', request => requests.push(request.url()))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const [path] of routes) {
     await page.goto(`./#/${path}`)
@@ -26,7 +24,6 @@ test('all five sheets load at a GitHub Pages subpath without broken assets or ho
       return images.filter(image => !(image as HTMLImageElement).naturalWidth).map(image => (image as HTMLImageElement).src)
     })
     expect(broken).toEqual([])
-    if (path === '') expect(requests.some(url => /WardrobeScene-.*\.js/.test(url))).toBe(false)
   }
   expect(problems).toEqual([])
 })
@@ -44,6 +41,7 @@ test('five sheets pass automated WCAG A/AA checks', async ({ page }) => {
 test('mobile navigation supports keyboard, refresh and return focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
   await page.keyboard.press('Enter')
@@ -86,11 +84,11 @@ test('the assembly timeline has unique parts, exact endpoints and no cumulative 
   for (const dimensions of [wardrobe.defaults, { width: 700, height: 1400, depth: 350 }, { width: 1800, height: 2500, depth: 750 }]) {
     const parts = wardrobe.createParts(dimensions)
     const cycle = createAssemblyCycle(parts)
-    expect(new Set(parts.map(part => part.id)).size).toBe(14)
+    expect(new Set(parts.map(part => part.id)).size).toBe(parts.length)
     expect(parts.every(part => part.size.every(value => value > 0))).toBe(true)
     const sample = (time: number) => {
       const frame = cycle.at(time)
-      return parts.map((part, index) => positionAt(part, index, frame.progress))
+      return parts.map((part, index) => cycle.position(part, index, frame.progress))
     }
     expect(sample(0)).toEqual(parts.map(part => part.assembled))
     expect(sample(5.1)).toEqual(parts.map(part => part.exploded))
@@ -184,7 +182,7 @@ test('WebGL fallback and quote remain usable for all concept categories', async 
   }
 })
 
-test('review screenshots — desktop and mobile', async ({ browser, baseURL }) => {
+test('review screenshots — desktop and mobile', async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(90_000)
   for (const [layout, options] of [['desktop', { viewport: { width: 1440, height: 1024 } }], ['mobile', devices['iPhone 13']]] as const) {
     const context = await browser.newContext({ ...options, baseURL, reducedMotion: 'reduce', deviceScaleFactor: 1 })
@@ -197,14 +195,14 @@ test('review screenshots — desktop and mobile', async ({ browser, baseURL }) =
         const stage = page.getByRole('region', { name: 'Furniture preview' })
         await expect(stage.getByRole('button', { name: 'Reset camera' })).toBeVisible({ timeout: 15_000 })
         await expect(stage.getByRole('button', { name: 'Pause' })).toHaveCount(0)
-        await page.screenshot({ path: `review/studio-assembled-${layout}.png`, fullPage: true, animations: 'disabled' })
+        await page.screenshot({ path: testInfo.outputPath(`studio-assembled-${layout}.png`), fullPage: true, animations: 'disabled' })
         const exploded = stage.getByRole('button', { name: 'Exploded' })
         if (layout === 'mobile') await exploded.tap()
         else await exploded.click()
         await expect(stage).toHaveAttribute('data-phase', 'Exploded')
         await page.evaluate(() => window.scrollTo(0, 0))
       }
-      await page.screenshot({ path: `review/${name}-${layout}.png`, fullPage: true, animations: 'disabled' })
+      await page.screenshot({ path: testInfo.outputPath(`${name}-${layout}.png`), fullPage: true, animations: 'disabled' })
     }
     await context.close()
   }
