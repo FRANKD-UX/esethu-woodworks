@@ -260,3 +260,40 @@ h3 + .draft-form { margin-top: .75rem; }
   .hero-wardrobe .dimension-overlay, .hero-panel-note { font-size: .62rem; }
   .hero-wardrobe .dimension-width { left: 19%; right: 31%; }
 }
+
+
+/* Esethu Woodworks | About the founder */
+.ew-origin, .ew-story { overflow-wrap: anywhere; }
+.ew-origin h2, .ew-story h2 { text-wrap: balance; line-height: 1.04; }
+.ew-origin h2 { font-size: clamp(1.8rem, 3.15vw, 3.25rem); }
+.ew-origin h2 + p, .ew-story h2 + p { margin-top: 1.1rem; }
+.ew-origin .ew-dates { padding: 0; margin: 1.5rem 0 0 .3rem; list-style: none; border-left: 1px solid var(--paper-line); }
+.ew-dates li { display: block; padding: 0 0 1.2rem 1.25rem; position: relative; line-height: 1.55; }
+.ew-dates li:last-child { padding-bottom: 0; }
+.ew-dates li::before { content: ''; width: .68rem; height: .68rem; border: 2px solid var(--ew-blue); position: absolute; top: .27rem; left: calc(-.34rem - .5px); background: var(--ew-paper); }
+.ew-dates time { display: block; margin-bottom: .4rem; color: var(--ew-deep-blue); font: 600 .82rem/1.45 var(--ew-technical-font); text-transform: uppercase; letter-spacing: .065em; }
+.ew-story > *, .ew-story .button-row > * { min-width: 0; }
+.ew-story .ew-prose .text-link { margin-top: .7rem; }
+.ew-story .ew-prose > p:first-child { margin-top: 0; }
+.ew-story .ew-prose p, .ew-voice h2 + p { max-width: 57ch; line-height: 1.68; font-size: clamp(1rem, 1.23vw, 1.13rem); }
+.ew-start h2 span { display: block; color: var(--ew-blue); font-size: clamp(3.2rem, 8vw, 8rem); letter-spacing: -.07em; }
+.ew-tools { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+.ew-tools img { width: clamp(2.5rem, 4.2vw, 4.3rem); height: auto; }
+.ew-voice { align-items: center; }
+.ew-voice figure { padding-left: clamp(1rem, 2.5vw, 2.5rem); border-left: 1px solid var(--white-line); }
+.ew-story blockquote { margin: 0; font: 600 clamp(1.45rem, 2.65vw, 2.65rem)/1.22 var(--ew-heading-font); letter-spacing: -.03em; text-wrap: pretty; }
+.ew-story figcaption { margin-top: 1rem; color: #dbe7ff; line-height: 1.65; letter-spacing: .06em; }
+.ew-press { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--paper-line); }
+.ew-press a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .38rem 1rem; border-bottom: 1px solid var(--paper-line); padding-block: 1.05rem; text-decoration: none; font-weight: 700; }
+.ew-press .eyebrow { color: var(--ew-deep-blue); font-size: .75rem; }
+.ew-press svg { grid-column: 2; grid-row: 1 / 3; }
+.ew-press a:is(:hover,:focus-visible) span:nth-child(2) { text-decoration: underline; }
+.ew-close { border-bottom: 1px solid var(--white-line); }
+.ew-close figure { margin: 1.5rem 0 2rem; }
+.ew-close blockquote { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.45; }
+.ew-close .button { line-height: 1.4; }
+@media (min-width: 641px) and (max-width: 880px) {
+  .ew-beginning { grid-template-columns: 1fr; }
+  .ew-story.detail-split { grid-template-columns: 1fr; gap: 1.6rem; }
+  .ew-story .ew-prose p { max-width: 68ch; }
+}
