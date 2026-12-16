@@ -92,7 +92,10 @@ function TrainingEnquiry() {
 
 export function Training() {
   return <>
-    <PageIntro number="02 / Training" visual={<TechnicalIcon name="practice-drill" />} title={<>Learn the trade.<br />Build your skills.</>}>A practical, facilitator-led carpentry programme in Nelspruit, Mpumalanga.</PageIntro>
+    <PageIntro number="02 / Training" title={<>Learn the trade.<br />Build your skills.</>}
+      visual={<img className="training-drill" src={asset('workshop/cordless-drill.webp')} width="720" height="977" alt="" />}>
+      A practical, facilitator-led carpentry programme in Nelspruit, Mpumalanga.
+    </PageIntro>
     <section className="paper training-preview">
       <figure className="blue training-scene">
         <img src={asset('workshop/marking-out-900.webp')}
@@ -122,6 +125,9 @@ export function Training() {
     <section className="paper content-pad section-pad faq"><SectionLabel>02.02 / Field notes</SectionLabel><h2>Frequently asked questions</h2>
       {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
     </section>
+    <p className="paper content-pad drill-credit">
+      <a href="https://commons.wikimedia.org/wiki/File:Battery_Construction_Cordless_Drill_Edited_2020_(49916988798).jpg" title="Battery Construction Cordless Drill Edited 2020">Drill photo</a> (recoloured) by <a href="https://www.mechanicalcaveman.com/" rel="noreferrer nofollow">Tool Dude8mm</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+    </p>
   </>
 }
 

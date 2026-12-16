@@ -2,6 +2,10 @@
 
 ## Training
 
+The header uses [Battery Construction Cordless Drill Edited 2020](https://commons.wikimedia.org/wiki/File:Battery_Construction_Cordless_Drill_Edited_2020_(49916988798).jpg) by [Tool Dude8mm](https://www.mechanicalcaveman.com/), licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The site serves a resized WebP at `public/assets/workshop/cordless-drill.webp`. CSS trims excess white space, changes the casing from orange to blue and blends the background with the blueprint grid.
+
+### Workshop scene
+
 The three `public/assets/workshop/marking-out-*.webp` sizes come from a single illustration generated with ChatGPT’s built-in image generator. It depicts a teaching technique. The people are fictional. Keep the illustration label separate from Esethu Mashobane’s own portrait.
 
 ### Generation prompt

@@ -124,6 +124,9 @@ figure { margin: 0; }
 .page-intro h1 { font-size: clamp(2.05rem, 7.25vw, 6.5rem); }
 .intro-copy { margin-top: .85rem; max-width: 55ch; font-size: clamp(.94rem, 1.55vw, 1.26rem); }
 .page-intro .technical-icon { width: 100%; height: auto; max-width: 220px; justify-self: end; }
+.page-intro:has(.training-drill) { grid-template-columns: minmax(0, 1fr) .36fr; }
+.training-drill { width: min(100%, 17rem); height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: center bottom; justify-self: end; mix-blend-mode: multiply; filter: hue-rotate(224deg) saturate(.8); }
+.drill-credit { padding-bottom: 1.25rem; font: .75rem/1.6 var(--ew-technical-font); }
 .page-intro:has(.contact-tape) { grid-template-columns: minmax(0, 1fr) .43fr; }
 .contact-tape { width: 100%; height: auto; max-width: 380px; justify-self: end; mix-blend-mode: multiply; filter: hue-rotate(-27deg); }
 .training-scene { display: flex; flex-direction: column; justify-content: center; padding: clamp(.8rem, 1.6vw, 1.5rem); }
@@ -236,6 +239,7 @@ h3 + .draft-form { margin-top: .75rem; }
   .footer-logo { width: 73px; height: 73px; }
   .footer-drawing { text-align: left; }
   .page-intro { grid-template-columns: minmax(0, 1fr) minmax(43px, .19fr); gap: .25rem; }
+  .page-intro:has(.training-drill) h1 { font-size: min(8vw, 2.9rem); }
   .studio-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dimension-overlay { inset-inline: 4%; }
   .dimension-depth { bottom: 8%; }
