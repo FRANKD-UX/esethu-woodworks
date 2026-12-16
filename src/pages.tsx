@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { WorkshopDrawing } from './Blueprint'
 import { Arrow, Cube, EnquiryBand, FounderPortrait, PageIntro, Process, SectionLabel, TechnicalIcon, TextLink, WhatsAppButton, WhatsAppIcon } from './components'
 import { asset, locationName, phone, trainingSessions, whatsapp } from './content'
 import { HeroWardrobe } from './studio/HeroWardrobe'
@@ -93,9 +92,16 @@ function TrainingEnquiry() {
 
 export function Training() {
   return <>
-    <PageIntro number="02 / Training" icon="practice-drill" title={<>Learn the trade.<br />Build your skills.</>}>A practical, facilitator-led carpentry programme in Nelspruit, Mpumalanga.</PageIntro>
+    <PageIntro number="02 / Training" visual={<TechnicalIcon name="practice-drill" />} title={<>Learn the trade.<br />Build your skills.</>}>A practical, facilitator-led carpentry programme in Nelspruit, Mpumalanga.</PageIntro>
     <section className="paper training-preview">
-      <div className="blue"><WorkshopDrawing /></div>
+      <figure className="blue training-scene">
+        <img src={asset('workshop/marking-out-900.webp')}
+          srcSet={[480, 900, 1536].map(width => `${asset(`workshop/marking-out-${width}.webp`)} ${width}w`).join(', ')}
+          sizes="(max-width: 640px) 90vw, min(49vw, 770px)"
+          width="1536" height="1024"
+          alt="A facilitator points along a carpenter’s square as a learner marks a plywood board with a pencil." />
+        <figcaption><span>Measuring &amp; marking</span><span>AI illustration</span></figcaption>
+      </figure>
       <div className="draft-frame training-facts">
         <p className="eyebrow">Programme at a glance</p>
         <ul>{facts.map(([icon, fact]) => <li key={icon}><TechnicalIcon name={icon} />{fact}</li>)}</ul>
@@ -121,14 +127,14 @@ export function Training() {
 
 export function Studio() {
   return <>
-    <PageIntro number="03 / Design Studio" icon="cabinet" title={<>Design your<br />custom furniture.</>}>Explore, customise and request a quotation for furniture built around your space.</PageIntro>
+    <PageIntro number="03 / Design Studio" visual={<TechnicalIcon name="cabinet" />} title={<>Design your<br />custom furniture.</>}>Explore, customise and request a quotation for furniture built around your space.</PageIntro>
     <StudioConfigurator />
   </>
 }
 
 export function About() {
   return <>
-    <PageIntro number="04 / About" icon="set-square" title={<>The maker<br />behind the builds.</>}>Esethu Mashobane took her first carpentry course while she was at university. Within a year, she was teaching the trade in her own workshop in Nelspruit.</PageIntro>
+    <PageIntro number="04 / About" visual={<TechnicalIcon name="set-square" />} title={<>The maker<br />behind the builds.</>}>Esethu Mashobane took her first carpentry course while she was at university. Within a year, she was teaching the trade in her own workshop in Nelspruit.</PageIntro>
     <section className="paper training-preview ew-beginning">
       <div className="blue founder-photo-panel"><FounderPortrait eager /></div>
       <div className="draft-frame training-facts ew-origin">
@@ -200,7 +206,8 @@ export function About() {
 
 export function Contact() {
   return <>
-    <PageIntro number="05 / Contact" icon="tape-measure" title={<>Start your build.</>}>Talk to Esethu about carpentry training, group workshops or furniture for your space.</PageIntro>
+    <PageIntro number="05 / Contact" title="Start your build."
+      visual={<img className="contact-tape" src={asset('workshop/measuring-tape.webp')} width="845" height="540" alt="" />}>Talk to Esethu about carpentry training, group workshops or furniture for your space.</PageIntro>
     <section className="paper content-pad section-pad detail-split">
       <div><SectionLabel>05.01 / Send an enquiry</SectionLabel><h2>What are you working on?</h2><p>Message Esethu directly, or use the training and furniture enquiry tools to share a few details first.</p>
         <div className="contact-actions"><WhatsAppButton className="button-blue">Message on WhatsApp</WhatsAppButton><TextLink to="/training">Training enquiries</TextLink><TextLink to="/design-studio">Custom furniture quotations</TextLink></div>

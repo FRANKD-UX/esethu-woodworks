@@ -53,10 +53,10 @@ export function Process({ title = 'The build process' }: { title?: string }) {
   </section>
 }
 
-export function PageIntro({ number, title, children, icon }: { number: string; title: ReactNode; children: ReactNode; icon: string }) {
+export function PageIntro({ number, title, children, visual }: { number: string; title: ReactNode; children: ReactNode; visual: ReactNode }) {
   return <section className="paper page-intro content-pad">
     <div><p className="eyebrow">{number}</p><h1>{title}</h1><p className="intro-copy">{children}</p></div>
-    <TechnicalIcon name={icon} />
+    {visual}
   </section>
 }
 

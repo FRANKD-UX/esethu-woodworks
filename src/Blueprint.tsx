@@ -31,27 +31,3 @@ export function CabinetDrawing() {
       </g>
     </svg>
 }
-
-export function WorkshopDrawing() {
-  const hatch = useId()
-  return <figure className="workshop-drawing">
-    <svg viewBox="0 0 650 335" role="img" aria-label="Illustrated woodworking bench with timber, a set square and layout marks">
-      <defs><pattern id={hatch} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-        <path d="M0 0V5" stroke="currentColor" strokeWidth="1" opacity=".65" />
-      </pattern></defs>
-      <g fill="none" stroke="currentColor" strokeWidth="1" opacity=".48">
-        <path d="M21 47H629M21 284H629M89 26V311M542 26V312M128 99V303M508 104V309M215 22v267M53 177l507-115M35 247 619 106" strokeDasharray="3 6" />
-        <path d="M36 79v136m-8-136h16m-16 136h16m-12-129 4-7 4 7m-8 122 4 7 4-7M560 134h62m-62-9v18m62-18v18" />
-      </g>
-      <g fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round">
-        <path d="M100 214 460 126 562 171 199 266Z M100 214v18l99 53 363-97v-17m-363 95v19" fill={`url(#${hatch})`} />
-        <path d="m116 242 1 75 22 9 17-7v-55m-17 62v-71m66 28v38l19 9 20-7v-50m-20 57v-51m306-82v80l16 8 16-7v-90m-16 97v-94M242 304l288-79m-288 91 288-79" />
-        <path d="M145 184 396 122l47 22-250 65Zm0 0v10l48 26 250-65v-11m-250 65v11M246 164l47 23m4-36 47 23m-32-27 47 23" fill="#092c70" />
-        <path d="M304 62 304 151 453 111Zm17 25v45l79-21Zm-9-10v69m19-10 2 5m10-8 2 5m10-8 2 5m10-8 2 5m10-8 2 5m10-8 2 5m10-8 2 5m10-8 2 5" fill={`url(#${hatch})`} />
-        <path d="M173 112 220 97l49 23-47 15Zm0 0v47l49 23 47-15v-47m-47 15v47m-38-58v30l24 12v-34m27 13 22-7v20l-22 7Z" />
-      </g>
-      <g fill="currentColor" className="svg-notes"><text x="64" y="62">SECTION A—A</text><text x="461" y="104">SET SQUARE</text><text x="499" y="307">DETAIL / 02</text></g>
-    </svg>
-    <figcaption>WORKSHOP STUDY / ILLUSTRATION</figcaption>
-  </figure>
-}
