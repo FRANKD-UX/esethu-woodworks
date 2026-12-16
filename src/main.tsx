@@ -25,8 +25,8 @@ function Header() {
     if (previousPath.current !== pathname && menu.current) menu.current.open = false
     previousPath.current = pathname
   }, [pathname])
-  const links = (onClick?: () => void) => pages.map(([path, label], index) =>
-    <NavLink key={path} end to={path} onClick={onClick}><span aria-hidden="true">0{index + 1}</span> {label}</NavLink>)
+  const links = (onClick?: () => void) => pages.map(([path, label]) =>
+    <NavLink key={path} end to={path} onClick={onClick}>{label}</NavLink>)
   return <header className="site-header">
     <Link className="brand" to="/" aria-label="Esethu Woodworks home">
       <span className="brand-emblem"><img src={asset('brand/original-logo.webp')} alt="" width="1600" height="1600" /></span>
