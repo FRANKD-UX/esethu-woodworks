@@ -49,9 +49,21 @@ function Footer() {
   return <footer className="site-footer content-pad">
     <img className="footer-logo" src={asset('brand/original-logo.webp')} alt="Esethu Woodworks" width="1600" height="1600" loading="lazy" />
     <div><p className="eyebrow">The workshop</p><p>{locationName}<br /><a href="tel:+27762061830">{phone}</a></p></div>
-    <div><p className="eyebrow">Follow the build</p><ul>
-      <li><a href="https://www.tiktok.com/@esethu_woodworks">TikTok</a></li>
-      <li><a href="https://web.facebook.com/profile.php?id=61562346958171">Facebook</a></li>
+    <div><p className="eyebrow">Follow the build</p><ul className="footer-socials">
+      <li>
+        <a href="https://www.tiktok.com/@esethu_woodworks" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.34 6.34 0 1 0 5.45 6.27V8.73a8.15 8.15 0 0 0 4.77 1.52V6.81c-.34 0-.67-.04-1-.12Z" />
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://web.facebook.com/profile.php?id=61562346958171" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854V15.54H7.078v-3.467h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235V7.95h-1.513c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.466h-2.796v8.387C19.612 23.027 24 18.063 24 12.073Z" />
+          </svg>
+        </a>
+      </li>
     </ul></div>
     <p className="footer-drawing">EW / 001<br />THE LIVING BLUEPRINT</p>
   </footer>

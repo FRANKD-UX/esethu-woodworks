@@ -115,7 +115,9 @@ figure { margin: 0; }
 .site-footer { padding-block: 1.2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; }
 .site-footer .eyebrow { margin-bottom: .24rem; color: #ccdcff; }
 .site-footer a { display: inline-block; line-height: 1.8; }
-.site-footer ul { margin: 0; list-style: none; padding: 0; }
+.footer-socials { display: flex; flex-wrap: wrap; gap: .65rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.footer-socials a { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid var(--ew-construction); border-radius: 2px; }
+.footer-socials a:hover, .footer-socials a:focus-visible { background: var(--ew-paper); color: var(--navy); }
 .footer-logo { width: 105px; height: 105px; object-fit: cover; mix-blend-mode: screen; }
 .footer-drawing { font-size: .73rem; text-align: right; }
 
