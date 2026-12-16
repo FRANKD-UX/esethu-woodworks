@@ -1,0 +1,12 @@
+/* Esethu Woodworks — The Living Blueprint */
+:root {
+  --ew-blue: #2447D5;
+  --ew-deep-blue: #142B80;
+  --ew-paper: #F8FAFF;
+  --ew-construction: #A8BCEB;
+  --ew-ink: #171C2B;
+  --ew-grid-size: 96px;
+  --ew-heading-font: "Space Grotesk", sans-serif;
+  --ew-body-font: "Manrope", sans-serif;
+  --ew-technical-font: "IBM Plex Mono", monospace;
+}
