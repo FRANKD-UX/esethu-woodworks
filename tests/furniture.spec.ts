@@ -144,9 +144,10 @@ test('hero loads independently, plays the shared cycle, and responds to reduced 
   await page.goto('./', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
-  await expect(page.locator('.hero-wardrobe canvas')).toHaveCount(0)
-  release()
   const hero = page.getByRole('figure', { name: 'Wardrobe assembly' })
+  await expect(hero.locator('canvas')).toHaveCount(0)
+  await expect(hero.getByRole('img', { name: /Exploded cabinet blueprint/ })).toHaveCount(0)
+  release()
   await expect(hero.getByRole('button', { name: 'Pause wardrobe animation' })).toBeVisible()
   await expectWebGL(hero)
   await expect(hero).toHaveAttribute('data-phase', 'Exploded', { timeout: 12_000 })
@@ -161,6 +162,26 @@ test('hero loads independently, plays the shared cycle, and responds to reduced 
   await page.locator('.hero-copy').getByRole('link', { name: 'Design Studio' }).click()
   await expect(hero.locator('canvas')).toHaveCount(0)
   expect(errors).toEqual([])
+})
+
+test('studio keeps its blueprint hidden while the 3D scene loads', async ({ page }) => {
+  let release = () => {}
+  const deferredScene = new Promise<void>(resolve => { release = resolve })
+  const sceneRequest = page.waitForRequest('**/FurnitureScene-*.js')
+  await page.route('**/FurnitureScene-*.js', async route => {
+    await deferredScene
+    await route.continue()
+  })
+  await page.goto('./#/design-studio', { waitUntil: 'domcontentloaded' })
+  const preview = page.getByRole('region', { name: 'Furniture preview' })
+  try {
+    await sceneRequest
+    await expect(preview.getByText('Loading the interactive furniture preview…')).toBeVisible()
+    await expect(preview.locator('.studio-illustration')).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expectWebGL(preview)
 })
 
 test('homepage falls back to its existing blueprint when WebGL is unavailable', async ({ page }) => {

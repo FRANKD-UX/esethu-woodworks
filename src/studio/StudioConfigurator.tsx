@@ -61,9 +61,9 @@ export function StudioConfigurator() {
   return <>
     <section className="blue studio-stage" aria-label="Furniture preview" data-phase={preview.ready ? preview.phase : isExploded ? 'Exploded' : 'Assembled'}>
       <div className="stage-top"><span>FIG. {String(categories.indexOf(category) + 1).padStart(2, '0')} / {category.concept}</span>
-        <span>{preview.ready ? preview.phase : 'Technical illustration'}</span></div>
+        {(preview.ready || preview.unavailable) && <span>{preview.ready ? preview.phase : 'Technical illustration'}</span>}</div>
       <div ref={viewport} className="studio-viewport">
-        {!preview.ready && <TechnicalFigure category={category} exploded={isExploded} />}
+        {preview.unavailable && <TechnicalFigure category={category} exploded={isExploded} />}
         {preview.enabled && <CanvasLayer ready={preview.ready} onUnavailable={preview.onUnavailable}>
           <FurnitureScene model={model} dimensions={dimensions} material={material} finish={finish} active={preview.active}
             playing={playing} mode={liveMode} restart={restart} cameraCommand={camera} onPhase={preview.onPhase} onUnavailable={preview.onUnavailable} />

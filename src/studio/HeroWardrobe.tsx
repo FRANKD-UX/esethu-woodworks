@@ -10,9 +10,9 @@ export function HeroWardrobe() {
   const preview = useFurniturePreview(viewport)
 
   return <figure className="cabinet-figure hero-wardrobe" aria-label="Wardrobe assembly"
-    data-phase={preview.ready ? preview.phase : 'Blueprint'}>
+    data-phase={preview.ready ? preview.phase : preview.unavailable ? 'Blueprint' : 'Loading'}>
     <div className="hero-wardrobe-viewport" ref={viewport}>
-      {!preview.ready && <CabinetDrawing />}
+      {preview.unavailable && <CabinetDrawing />}
       {preview.enabled && <CanvasLayer ready={preview.ready} onUnavailable={preview.onUnavailable}>
         <FurnitureScene model={wardrobe} dimensions={wardrobe.defaults} material={defaultMaterial} finish={defaultFinish}
           presentation leader={leader} active={preview.active} playing={playing} mode={preview.reduced ? 'assembled' : 'cycle'} restart={0}
@@ -28,7 +28,7 @@ export function HeroWardrobe() {
       </>}
     </div>
     <figcaption className="hero-wardrobe-caption">
-      <span>FIG. 01 — {preview.ready ? 'WARDROBE' : 'CABINET'} ASSEMBLY</span>
+      <span>FIG. 01 — {preview.unavailable ? 'CABINET' : 'WARDROBE'} ASSEMBLY</span>
       {preview.ready && !preview.reduced && <button type="button" className="hero-motion" onClick={() => setPlaying(value => !value)}>
         {playing ? 'Pause' : 'Resume'}<span className="sr-only"> wardrobe animation</span>
       </button>}
