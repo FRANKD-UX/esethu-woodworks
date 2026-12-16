@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { WorkshopDrawing } from './Blueprint'
-import { Arrow, Cube, EnquiryBand, PageIntro, Process, SectionLabel, TechnicalIcon, TextLink, WhatsAppButton, WhatsAppIcon } from './components'
+import { Arrow, Cube, EnquiryBand, FounderPortrait, PageIntro, Process, SectionLabel, TechnicalIcon, TextLink, WhatsAppButton, WhatsAppIcon } from './components'
 import { asset, locationName, phone, trainingSessions, whatsapp } from './content'
 import { HeroWardrobe } from './studio/HeroWardrobe'
 import { StudioConfigurator } from './studio/StudioConfigurator'
@@ -23,7 +23,7 @@ export function Home() {
     </section>
     <Process />
     <section className="blue founder-split">
-      <WorkshopDrawing />
+      <div className="founder-photo-panel"><FounderPortrait /></div>
       <div className="founder-copy">
         <p className="eyebrow">Meet Esethu</p>
         <h2>Carpenter.<br />Entrepreneur.<br />Facilitator.</h2>
@@ -103,9 +103,9 @@ export function Training() {
       </div>
     </section>
     <Process title="The learning framework" />
-    <section className="blue content-pad section-pad compact-feature">
+    <section className="blue content-pad section-pad compact-feature facilitator-feature">
       <div><p className="eyebrow">Your facilitator</p><h2>Learn with Esethu.</h2><p>Esethu Mashobane is a carpenter, entrepreneur and facilitator. Her approach puts hands-on practice at the centre of learning the trade.</p><TextLink to="/about">Meet Esethu</TextLink></div>
-      <TechnicalIcon name="learn-saw" tone="white" />
+      <FounderPortrait compact />
     </section>
     <section className="paper content-pad section-pad detail-split">
       <div><SectionLabel>02.01 / Upcoming sessions</SectionLabel><h2>Plan your training.</h2>
@@ -130,7 +130,7 @@ export function About() {
   return <>
     <PageIntro number="04 / About" icon="set-square" title={<>The maker<br />behind the builds.</>}>Esethu Mashobane is a carpenter, entrepreneur and facilitator with a passion for skills development and practical craftsmanship.</PageIntro>
     <section className="paper training-preview">
-      <div className="blue"><WorkshopDrawing /></div>
+      <div className="blue founder-photo-panel"><FounderPortrait eager /></div>
       <div className="draft-frame training-facts"><p className="eyebrow">Meet Esethu Mashobane</p><ul className="maker-list">
         <li>Carpentry and furniture making</li><li>Training and facilitation</li><li>Women in woodwork</li><li>Based in {locationName}</li>
       </ul></div>

@@ -6,6 +6,19 @@ export function TechnicalIcon({ name, tone = 'blue' }: { name: string; tone?: 'b
   return <img className="technical-icon" src={asset(`icons/${name}-${tone}.svg`)} alt="" width="64" height="64" />
 }
 
+export function FounderPortrait({ compact = false, eager = false }: { compact?: boolean; eager?: boolean }) {
+  const sizes = compact
+    ? '(max-width: 640px) 12rem, clamp(8rem, 19vw, 12rem)'
+    : '(max-width: 640px) min(24rem, calc(100vw - 3.25rem)), min(24rem, 46vw)'
+  return <picture className={compact ? 'founder-portrait founder-portrait-compact' : 'founder-portrait'}>
+    <source type="image/webp" sizes={sizes}
+      srcSet={[360, 720, 1080].map(width => `${asset(`brand/esethu-mashobane-${width}.webp`)} ${width}w`).join(', ')} />
+    <img src={asset('brand/WhatsApp-Image-2026-08-12-at-13.54.55.jpeg')}
+      alt="Esethu Mashobane wearing safety glasses and holding a drill beside a cabinet"
+      width="1080" height="1080" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+}
+
 export function Arrow() {
   return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 12h16m-6-6 6 6-6 6" /></svg>
 }
